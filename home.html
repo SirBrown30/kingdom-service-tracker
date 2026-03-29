@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Kingdom Service Tracker - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <script>
+        if (sessionStorage.getItem("loggedIn") !== "true") {
+            window.location.href = "index.html";
+        }
+    </script>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Kingdom Service Tracker</h1>
+
+        <nav>
+
+            <a href="home.html">Home</a>
+            <a href="entry.html">Add Entry</a>
+            <a href="chart.html">Reports</a>
+            <a href="canvas.html">Canvas</a>
+            <a href="about.html">About</a>
+            <a href="index.html">Logout</a>
+
+        </nav>
+
+        <h2>Welcome</h2>
+
+        <p>
+            Welcome to the Kingdom Service Tracker. This application helps users
+            record ministry activities, track hours served, and visualize service
+            data through charts.
+        </p>
+
+    </div>
+
+</body>
+
+</html>

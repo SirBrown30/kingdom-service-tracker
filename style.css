@@ -1,0 +1,126 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 90%;
+    max-width: 450px;
+    margin: 80px auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+h1 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: #444;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #555;
+    line-height: 1.5;
+}
+
+label {
+    display: block;
+    text-align: left;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    background-color: #2c6e49;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+    button:hover {
+        background-color: #24593b;
+    }
+
+#errorMessage {
+    color: red;
+    margin-top: 15px;
+    min-height: 20px;
+}
+
+nav {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+    nav a {
+        text-decoration: none;
+        background-color: #2c6e49;
+        color: white;
+        padding: 10px 14px;
+        margin: 4px;
+        border-radius: 5px;
+        display: inline-block;
+        font-size: 14px;
+    }
+
+        nav a:hover {
+            background-color: #24593b;
+        }
+
+.summary-box {
+    margin-top: 20px;
+    margin-bottom: 25px;
+    text-align: left;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px 20px;
+}
+
+    .summary-box p {
+        margin: 10px 0;
+        font-size: 16px;
+    }
+
+#chartMessage {
+    color: red;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+canvas {
+    max-width: 100%;
+    margin-top: 20px;
+}
+
+#drawCanvas {
+    border: 2px solid #2c6e49;
+    background-color: #ffffff;
+    border-radius: 8px;
+    max-width: 100%;
+    cursor: crosshair;
+}

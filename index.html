@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kingdom Service Tracker - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="container login-container">
+        <h1>Kingdom Service Tracker</h1>
+        <h2>Login</h2>
+
+        <p>
+            Please enter the password to access the application.
+        </p>
+
+        <p>
+           Password "faith123"
+        </p>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter password">
+
+        <p id="errorMessage"></p>
+
+        <button onclick="checkPassword()">Login</button>
+    </div>
+
+    <script>
+        function checkPassword() {
+            var password = document.getElementById("password").value.trim();
+            var errorMessage = document.getElementById("errorMessage");
+
+            if (password === "") {
+                errorMessage.textContent = "Password cannot be empty.";
+                return;
+            }
+
+            if (password === "faith123") {
+                sessionStorage.setItem("loggedIn", "true");
+                window.location.href = "home.html";
+            } else {
+                errorMessage.textContent = "Incorrect password. Please try again.";
+            }
+        }
+    </script>
+
+</body>
+</html>

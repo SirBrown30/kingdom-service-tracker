@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kingdom Service Tracker - About</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <script>
+if (sessionStorage.getItem("loggedIn") !== "true") {
+    window.location.href = "index.html";
+}
+    </script>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Kingdom Service Tracker</h1>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="entry.html">Add Entry</a>
+            <a href="chart.html">Reports</a>
+            <a href="canvas.html">Canvas</a>
+            <a href="about.html">About</a>
+            <a href="index.html" onclick="sessionStorage.removeItem('loggedIn')">Logout</a>
+        </nav>
+
+        <h2>About This Application</h2>
+
+        <p>
+            The Kingdom Service Tracker is a web application designed to help users record
+            and track ministry activities that benefit the kingdom of God. The application
+            allows users to log service activities, monitor the number of hours served, and
+            see visual reports of their ministry work.
+        </p>
+
+        <p>
+            Users begin by logging into the system using the password on the login page.
+            After logging in, the main menu allows users to navigate to different parts of
+            the application.
+        </p>
+
+        <h3>Application Features</h3>
+
+        <ul>
+
+            <li>
+                <strong>Add Entry:</strong> Users can record ministry activities including the
+                date, activity name, category, hours served, and number of people helped.
+            </li>
+
+            <li>
+                <strong>Reports:</strong> The reports page displays calculations including total
+                hours served, total people helped, and average hours per entry. A chart also
+                visualizes hours served by ministry category.
+            </li>
+
+            <li>
+                <strong>Canvas:</strong> The canvas page allows users to draw or sketch ministry
+                ideas, prayer focuses, or service plans using an HTML canvas element.
+            </li>
+
+        </ul>
+
+        <p>
+            This application demonstrates the use of multiple web development technologies
+            including HTML, CSS, JavaScript, JSON storage, chart visualization, input
+            validation, and canvas drawing features.
+        </p>
+
+    </div>
+
+</body>
+
+</html>

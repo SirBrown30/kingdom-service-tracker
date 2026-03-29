@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kingdom Service Tracker - Reports</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        if (sessionStorage.getItem("loggedIn") !== "true") {
+            window.location.href = "index.html";
+        }
+
+        function loadChart() {
+            let entries = JSON.parse(localStorage.getItem("entries")) || [];
+            let message = document.getElementById("chartMessage");
+            let totalHours = 0;
+            let totalPeople = 0;
+            let categoryTotals = {
+                "Bible Reading": 0,
+                "Prayer": 0,
+                "Outreach": 0,
+                "Church Service": 0,
+                "Volunteer Work": 0
+            };
+
+            if (entries.length === 0) {
+                message.textContent = "No entry data is available yet. Please add at least one ministry activity.";
+                return;
+            }
+
+            for (let i = 0; i < entries.length; i++) {
+                totalHours += Number(entries[i].hours);
+                totalPeople += Number(entries[i].people);
+
+                if (categoryTotals.hasOwnProperty(entries[i].category)) {
+                    categoryTotals[entries[i].category] += Number(entries[i].hours);
+                }
+            }
+
+            document.getElementById("totalHours").textContent = totalHours.toFixed(2);
+            document.getElementById("totalPeople").textContent = totalPeople;
+
+            let averageHours = totalHours / entries.length;
+            document.getElementById("averageHours").textContent = averageHours.toFixed(2);
+
+            let labels = Object.keys(categoryTotals);
+            let dataValues = Object.values(categoryTotals);
+
+            let ctx = document.getElementById("ministryChart").getContext("2d");
+
+            new Chart(ctx, {
+                type: "bar",
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: "Hours Served by Category",
+                        data: dataValues,
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</head>
+
+<body onload="loadChart()">
+
+    <div class="container">
+        <h1>Kingdom Service Tracker</h1>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="entry.html">Add Entry</a>
+            <a href="chart.html">Reports</a>
+            <a href="canvas.html">Canvas</a>
+            <a href="about.html">About</a>
+            <a href="index.html" onclick="sessionStorage.removeItem('loggedIn')">Logout</a>
+        </nav>
+
+        <h2>Reports and Chart</h2>
+
+        <p id="chartMessage"></p>
+
+        <div class="summary-box">
+            <p><strong>Total Hours Served:</strong> <span id="totalHours">0</span></p>
+            <p><strong>Total People Helped:</strong> <span id="totalPeople">0</span></p>
+            <p><strong>Average Hours Per Entry:</strong> <span id="averageHours">0</span></p>
+        </div>
+
+        <canvas id="ministryChart" width="400" height="200"></canvas>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kingdom Service Tracker - Canvas</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <script>
+        if (sessionStorage.getItem("loggedIn") !== "true") {
+            window.location.href = "index.html";
+        }
+
+        let isDrawing = false;
+
+        function startDrawing(event) {
+            isDrawing = true;
+            draw(event);
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+            const canvas = document.getElementById("drawCanvas");
+            const ctx = canvas.getContext("2d");
+            ctx.beginPath();
+        }
+
+        function draw(event) {
+            if (!isDrawing) {
+                return;
+            }
+
+            const canvas = document.getElementById("drawCanvas");
+            const ctx = canvas.getContext("2d");
+            const rect = canvas.getBoundingClientRect();
+
+            ctx.lineWidth = 2;
+            ctx.lineCap = "round";
+            ctx.strokeStyle = "#2c6e49";
+
+            ctx.lineTo(event.clientX - rect.left, event.clientY - rect.top);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(event.clientX - rect.left, event.clientY - rect.top);
+        }
+
+        function clearCanvas() {
+            const canvas = document.getElementById("drawCanvas");
+            const ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Kingdom Service Tracker</h1>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="entry.html">Add Entry</a>
+            <a href="chart.html">Reports</a>
+            <a href="canvas.html">Canvas</a>
+            <a href="about.html">About</a>
+            <a href="index.html" onclick="sessionStorage.removeItem('loggedIn')">Logout</a>
+        </nav>
+
+        <h2>Prayer and Ministry Planning Canvas</h2>
+
+        <p>
+            Use this canvas area to sketch a ministry idea, prayer focus, or service plan.
+        </p>
+
+        <canvas id="drawCanvas"
+                width="700"
+                height="400"
+                onmousedown="startDrawing(event)"
+                onmouseup="stopDrawing()"
+                onmouseout="stopDrawing()"
+                onmousemove="draw(event)"></canvas>
+
+        <br><br>
+
+        <button type="button" onclick="clearCanvas()">Clear Canvas</button>
+    </div>
+</body>
+
+</html>
